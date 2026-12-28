@@ -34,6 +34,7 @@ input:disabled{opacity:.4}
 .hide{display:flex;gap:10px;align-items:center;min-height:44px}
 section{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px 40px;padding:30px 0;border-bottom:1px solid var(--line);scroll-margin-top:12px}
 section p{color:var(--soft);margin-top:6px}
+.now[hidden]{display:none!important}
 .now{display:inline-block;background:var(--red);color:var(--onred);font-weight:600;font-size:14px;padding:2px 10px;border-radius:5px;margin-bottom:8px}
 ul{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}
 li{break-inside:avoid}
@@ -68,6 +69,12 @@ li:has(:checked) label>span{color:var(--soft);text-decoration:line-through}
 .key.prep{height:5px;background:var(--line)}.key.open{height:5px;background:var(--red)}.key.fast{background:var(--aqua)}
 .key.sale{width:14px;border-radius:50%;background:var(--ink)}.key.eid{width:14px;border-radius:50%;border:2px solid var(--red)}.key.post{width:6px;height:6px;margin-left:4px;border-radius:50%;background:var(--ink)}
 @media(max-width:860px){.months{grid-template-columns:minmax(0,1fr)}.months>div{max-width:520px}}
+#save{position:fixed;inset:auto 0 0;z-index:2;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;padding:12px 16px;background:var(--ink);color:var(--bg)}
+#save[hidden]{display:none}
+#save button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 20px;border-radius:8px;border:2px solid var(--bg);background:none;color:inherit;cursor:pointer}
+#save #keep{background:var(--red);border-color:var(--red);color:var(--onred)}
+#save :focus-visible{outline-color:var(--bg)}
+body.dirty{padding-bottom:130px}
 </style></head><body>
 <div class="awning"></div>
 <header class="band"><div class="in"><div><h1>Shop launch checklist</h1><p>Soft opening Saturday 30 January 2027, Eid sale from Friday 19 February</p></div><div id="count"></div></div></header>
@@ -82,6 +89,7 @@ li:has(:checked) label>span{color:var(--soft);text-decoration:line-through}
 <div><b>4 weeks, then 8</b>Discount thrift after 4 weeks. Donate or upcycle it after 8.</div>
 <div><b>If repairs run late</b>If electrical work is not finished by 24 January, move the soft opening to Saturday 6 February, just before Ramadan.</div>
 </div></div>
+<div id="save" role="region" aria-label="Unsaved changes" hidden><span id="ask" role="status"></span><button id="keep">Save</button><button id="undo">Discard</button></div>
 <script>
 {
 // Task ids are the saved keys: reword freely, never rename an id.
@@ -154,11 +162,24 @@ const say=t=>$("msg").textContent=t;
 const KEY="shop-launch-ticks";
 const enable=()=>boxes().forEach(e=>e.disabled=false);
 $("hide").onchange=e=>$("list").classList.toggle("hiding",e.target.checked);
-$("list").addEventListener("change",e=>{
-  const k=e.target.dataset.k,v=e.target.checked;done[k]=v;draw();
-  try{localStorage.setItem(KEY,JSON.stringify(done));say("Saved in this browser")}catch{say("This browser is blocking saving. Ticks will be lost when you close the page.")}
-});
-try{Object.assign(done,JSON.parse(localStorage.getItem(KEY)))}catch{}
-enable();say("Ticks save in this browser only");draw();
+const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}};
+let saved=read();
+const changed=()=>[...boxes()].map(e=>e.dataset.k).filter(k=>!!done[k]!==!!saved[k]);
+const prompt=()=>{
+  const n=changed().length;
+  $("save").hidden=!n;document.body.classList.toggle("dirty",n>0);
+  $("ask").textContent=n?`Save ${n} ${n===1?"change":"changes"}?`:"";
+};
+const load=()=>{for(const k in done)delete done[k];Object.assign(done,saved);draw();prompt()};
+$("list").addEventListener("change",e=>{done[e.target.dataset.k]=e.target.checked;draw();prompt()});
+$("keep").onclick=()=>{
+  // Start from what is stored now, so another open tab's saved ticks are kept.
+  const next=read();changed().forEach(k=>next[k]=!!done[k]);
+  try{localStorage.setItem(KEY,JSON.stringify(next))}catch{$("ask").textContent="Could not save. This browser is blocking storage.";return}
+  saved=next;load();say("Changes saved in this browser");
+};
+$("undo").onclick=()=>{load();say("Changes discarded")};
+addEventListener("beforeunload",e=>{if(changed().length)e.preventDefault()});
+enable();say("Ticks save in this browser only, when you choose Save");load();
 }
 </script></body></html>
