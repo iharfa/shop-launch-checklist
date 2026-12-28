@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Shop launch checklist</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#160f10);--ink:light-dark(#231416,#f8eeee);--soft:light-dark(#65494d,#c9b0b3);--aqua:light-dark(#c5e9ec,#143c42);--red:light-dark(#cf2e2a,#ff7469);--onred:light-dark(#fff,#210806);--line:light-dark(#dccbcd,#49363a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,b{font-family:Gabarito,system-ui,sans-serif;line-height:1.1}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+h2{font-size:26px}
+.awning{height:46px;background:repeating-linear-gradient(90deg,#cf2e2a 0 40px,#fff 40px 80px);-webkit-mask:radial-gradient(circle at 20px 26px,#000 19.5px,#0000 20px) 0 0/40px 100% repeat-x,linear-gradient(#000 0 0) 0 0/100% 26px no-repeat;mask:radial-gradient(circle at 20px 26px,#000 19.5px,#0000 20px) 0 0/40px 100% repeat-x,linear-gradient(#000 0 0) 0 0/100% 26px no-repeat}
+.band{padding:28px max(5vw,16px)}.in{max-width:1160px;margin:auto}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+#count{text-align:right}#count b{display:block;font-size:52px;color:var(--red)}
+.bar{height:10px;border-radius:9px;background:light-dark(#fff,#0a2226);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+#top{background:var(--aqua)}
+.row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.row strong{font-size:18px}
+nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:22px}
+nav a{color:inherit;text-decoration:none;font-size:14px;line-height:1.3;min-height:44px}
+nav a .bar{margin-bottom:7px}nav a span{display:block}nav a[aria-current] span:first-of-type{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+label{cursor:pointer}
+input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--ink);border-radius:6px;background:var(--bg);display:grid;place-items:center;cursor:pointer}
+input:checked{background:var(--red);border-color:var(--red)}
+input:checked::after{content:"";width:7px;height:13px;margin-top:-3px;border:solid var(--onred);border-width:0 3px 3px 0;transform:rotate(45deg)}
+input:disabled{opacity:.4}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.hide{display:flex;gap:10px;align-items:center;min-height:44px}
+section{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px 40px;padding:30px 0;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+section p{color:var(--soft);margin-top:6px}
+.now{display:inline-block;background:var(--red);color:var(--onred);font-weight:600;font-size:14px;padding:2px 10px;border-radius:5px;margin-bottom:8px}
+ul{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}
+li{break-inside:avoid}
+li label{display:flex;gap:12px;padding:9px 0;min-height:44px}
+small{display:block;font-size:14px;color:var(--soft)}
+li:has(:checked) label>span{color:var(--soft);text-decoration:line-through}
+.hiding li:has(:checked){display:none}
+.gate{background:var(--aqua);border-radius:12px;padding:12px 18px}.gate h3{font-size:18px;margin-top:6px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.rules b{display:block;font-size:28px;margin-bottom:6px}
+#msg{font-size:14px;min-height:21px;margin-top:12px}
+@media(max-width:860px){section{grid-template-columns:minmax(0,1fr)}nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){ul{columns:1}.rules{grid-template-columns:minmax(0,1fr)}header .in{grid-template-columns:minmax(0,1fr)}#count{text-align:left}nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#cal{padding-bottom:0}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:20px}
+.months h3{font-size:22px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px 0;text-align:center}
+.grid small{font-size:13px}
+.d{position:relative;height:44px;padding-top:4px}
+.d span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%}
+.fast{background:var(--aqua)}
+.sale span{background:var(--ink);color:var(--bg);font-weight:600}
+.eid span{border:2px solid var(--red);font-weight:600}
+.today span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
+.d i{position:absolute;left:0;right:0;bottom:3px;height:5px}
+.prep i{background:var(--line)}.open i{background:var(--red)}
+.d.post::after{content:"";position:absolute;left:calc(50% - 2.5px);bottom:10px;width:5px;height:5px;border-radius:50%;background:var(--ink)}
+.months ul{columns:1;margin-top:14px}
+.months li{display:grid;grid-template-columns:22px 92px minmax(0,1fr);gap:8px;padding:5px 0;font-size:15px;align-items:baseline}
+.key{align-self:center;height:14px;border-radius:3px}
+.key.prep{height:5px;background:var(--line)}.key.open{height:5px;background:var(--red)}.key.fast{background:var(--aqua)}
+.key.sale{width:14px;border-radius:50%;background:var(--ink)}.key.eid{width:14px;border-radius:50%;border:2px solid var(--red)}.key.post{width:6px;height:6px;margin-left:4px;border-radius:50%;background:var(--ink)}
+@media(max-width:860px){.months{grid-template-columns:minmax(0,1fr)}.months>div{max-width:520px}}
+</style></head><body>
+<div class="awning"></div>
+<header class="band"><div class="in"><div><h1>Shop launch checklist</h1><p>Soft opening Saturday 30 January 2027, Eid sale from Friday 19 February</p></div><div id="count"></div></div></header>
+<div id="top" class="band"><div class="in">
+<div class="row"><strong id="sum" aria-live="polite"></strong><label class="hide"><input type="checkbox" id="hide">Hide finished tasks</label></div>
+<div class="bar"><i id="all"></i></div>
+<nav id="nav" aria-label="Stages"></nav><p id="msg" role="status">Loading your ticks…</p></div></div>
+<div class="band" id="cal"><div class="in"><h2>Launch calendar</h2><p>Ramadan and Eid dates are expected, and depend on the moon sighting.</p><div class="months" id="months"></div></div></div>
+<main class="band"><div class="in" id="list"></div></main>
+<div class="band" style="background:var(--aqua)"><div class="in rules">
+<div><b>Optional: dehumidifier</b>Start with AC dry mode. If the shop smells musty or mould appears, buy one of about 20 L/day for the 350 sq ft room. A small fan can help damp corners.</div>
+<div><b>4 weeks, then 8</b>Discount thrift after 4 weeks. Donate or upcycle it after 8.</div>
+<div><b>If repairs run late</b>If electrical work is not finished by 24 January, move the soft opening to Saturday 6 February, just before Ramadan.</div>
+</div></div>
+<script>
+{
+// Task ids are the saved keys: reword freely, never rename an id.
+const S=[
+["book","Before repairs","28 Dec – 5 Jan","2026-12-28","2027-01-05","The electrician has a date",[
+["electrician","Message the electrician for a slot from 7 January","Worth doing early, since everything else follows it"]]],
+["fix","Repair and clean","6 – 15 Jan","2027-01-06","2027-01-15","Store is safe, clean and dry",[
+["repairs","Walk through and list every repair and touch-up"],["leaks","Look for leaks and damp walls"],["budget","Set the total budget"],["removal","Find another place for the electronics you’re selling"],["bulky-out","Move the electronics out","Best before painting. If they must stay longer, group and cover them in one corner"],["electrical","Finish the electrical work"],["paint","Paint and touch up","After the electrical work"],["clean","Deep clean the whole space","After the dusty work, before any stock comes in"],["permits","Confirm registration and permits cover retail at this address"],["gst","Check GST position with MIRA"],["posts","Start social posts from 7 January","Every Sunday, Tuesday and Thursday: makeover, thrift finds, opening date"],["sale-1","Run the online product sale","Saturday 16 January. Prepare it this week"]]],
+["stock","Stock and price","16 – 24 Jan","2027-01-16","2027-01-24","Every item has a price and a place",[
+["shelves","Set up shelving","Keep stock off the floor and slightly away from walls"],["wash","Wash and fully dry all thrift items"],["count","Make one stock count for shop and website"],["bands","Set 4–5 thrift price bands"],["tags","Tag thrift with its arrival week"],["pay","Set up payments"],["pickup","Set up store pickup for online orders"],["rota","Set opening hours and staff rota","Start with 5 days, mostly late afternoon and evening"],["donations","Post drop-off hours and what you accept"],["sale-2","Run the first online thrift drop","Saturday 23 January"],["invites","Invite customers, schools, offices, NGOs and creators"]]],
+["practice","Practise","25 – 29 Jan","2027-01-25","2027-01-29","Two people can run the shop alone",[
+["sale","Practise sales and refunds"],["close","Practise closing up"],["fullday","Run one full practice day"],["gate-elec","Confirm all electrical work is finished","Do not open without this"],["gate-dry","Check for musty smells or mould"],["demo","Prepare the repair or upcycling demo"],["voucher","Prepare the bag-of-clothes voucher"]]],
+["soft","Soft opening","30 Jan – 7 Feb","2027-01-30","2027-02-07","The main problems are fixed",[
+["open","Open the doors on Saturday 30 January"],["friends","Welcome friends, volunteers and online customers"],["drop","Hold a thrift drop at a set time"],["run-demo","Run the repair or upcycling demo"],["give-voucher","Give vouchers for bags of clothes"],["track","Start the daily sales log","Sales, customers, thrift versus new"],["problems","List problems and fix the main ones"],["top","List your top sellers and restock"]]],
+["ramadan","Ramadan, Eid sale prep","8 – 18 Feb","2027-02-08","2027-02-18","Eid stock is priced and ready",[
+["evening","Switch to evening hours"],["iftar","Feature reusable iftar items"],["eid-stock","Set aside the best thrift for Eid"],["eid-price","Set the Eid sale offers and prices"],["ramadan-push","Announce the Eid sale"],["eid-preview","Run the online Eid preview","Friday 12 February"],["visitors","Follow up with soft opening visitors"]]],
+["eid-sale","Eid sale","19 Feb – 8 Mar","2027-02-19","2027-03-08","Eid stock is mostly sold",[
+["eid","Launch the Eid sale","Friday 19 February"],["weekly","Put out fresh thrift every week"],["late","Decide on later hours for the last week"],["eid-hours","Decide and post your Eid closing days"]]],
+["wrap","Eid and review","9 – 20 Mar","2027-03-09","2027-03-20","You know what to keep doing",[
+["leftover","Discount what is left from the Eid sale"],["review","Review sales since the soft opening"],["decide","Decide on regular hours, stock and staffing"]]]
+];
+// Calendar rows: first day, last day, kind, text.
+const C=[
+["2027-01-06","2027-01-15","prep","Repair and clean"],
+["2027-01-07","2027-03-07","post","Social posts every Sunday, Tuesday and Thursday"],
+["2027-01-16","2027-01-16","sale","Online product sale"],
+["2027-01-16","2027-01-24","prep","Stock and price"],
+["2027-01-23","2027-01-23","sale","Online thrift drop"],
+["2027-01-25","2027-01-29","prep","Practise"],
+["2027-01-30","2027-02-07","open","Soft opening"],
+["2027-02-08","2027-03-08","fast","Ramadan"],
+["2027-02-12","2027-02-12","sale","Online Eid preview"],
+["2027-02-19","2027-03-08","open","Eid sale"],
+["2027-03-09","2027-03-10","eid","Eid al-Fitr, on one of these days"],
+["2027-03-11","2027-03-20","prep","Review and plan ahead"]
+];
+const $=i=>document.getElementById(i),day=s=>new Date(s+"T00:00"),done={},total=S.flatMap(s=>s[6]).length;
+const boxes=()=>document.querySelectorAll("#list input");
+$("list").innerHTML=S.map(([id,name,when,,,goal,t])=>`<section id="${id}"><div><span class="now" hidden>Now</span><h2>${name}</h2><p>${when}</p><p class="n"></p></div><div><ul>${t.map(([k,a,b])=>`<li><label><input type="checkbox" id="t-${k}" data-k="${k}" disabled><span>${a}${b?`<small>${b}</small>`:""}</span></label></li>`).join("")}</ul><div class="gate"><small>Ready to move on when</small><h3>${goal}</h3></div></div></section>`).join("");
+$("nav").innerHTML=S.map(s=>`<a href="#${s[0]}"><div class="bar"><i></i></div><span>${s[1]}</span><span>${s[2]}</span></a>`).join("");
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+$("months").innerHTML=[[0,"January"],[1,"February"],[2,"March"]].map(([m,name])=>{
+  const n=new Date(2027,m+1,0).getDate(),first=iso(new Date(2027,m,1)),last=iso(new Date(2027,m,n)),short=name.slice(0,3);
+  let g=["Su","Mo","Tu","We","Th","Fr","Sa"].map(x=>`<small>${x}</small>`).join("")+"<b></b>".repeat(new Date(2027,m,1).getDay());
+  for(let i=1;i<=n;i++){
+    const d=new Date(2027,m,i),k=iso(d),on=C.filter(c=>c[0]<=k&&k<=c[1]&&(c[2]!=="post"||[0,2,4].includes(d.getDay()))).map(c=>c[2]);
+    if(k===iso(new Date()))on.push("today");
+    g+=`<div class="d ${on.join(" ")}"><span>${i}</span><i></i></div>`;
+  }
+  const list=C.filter(c=>c[0]<=last&&c[1]>=first).map(([a,b,t,x])=>{
+    const p=+(a<first?first:a).slice(8),q=+(b>last?last:b).slice(8);
+    return `<li><span class="key ${t}"></span><span>${p===q?p:p+" – "+q} ${short}</span><span>${x}</span></li>`}).join("");
+  return `<div><h3>${name}</h3><div class="grid" aria-hidden="true">${g}</div><ul>${list}</ul></div>`}).join("");
+const draw=()=>{
+  const now=new Date();now.setHours(0,0,0,0);
+  const cur=S.find(s=>day(s[4])>=now),d=Math.round((day("2027-01-30")-now)/864e5);
+  $("count").innerHTML=d>0?`<b>${d}</b>${d===1?"day":"days"} to soft opening`:d===0?"<b>Today</b>is the soft opening":"<b>Open</b>since 30 January";
+  let n=0;
+  S.forEach((s,i)=>{
+    const c=s[6].filter(t=>done[t[0]]).length,a=$("nav").children[i],is=s===cur&&day(s[3])<=now;n+=c;
+    a.querySelector("i").style.width=c/s[6].length*100+"%";
+    is?a.setAttribute("aria-current","step"):a.removeAttribute("aria-current");
+    $(s[0]).querySelector(".now").hidden=!is;
+    $(s[0]).querySelector(".n").textContent=`${c} of ${s[6].length} done`;
+  });
+  boxes().forEach(e=>e.checked=!!done[e.dataset.k]);
+  $("sum").textContent=`${n} of ${total} tasks done`;$("all").style.width=n/total*100+"%";
+};
+const say=t=>$("msg").textContent=t;
+const KEY="shop-launch-ticks";
+const enable=()=>boxes().forEach(e=>e.disabled=false);
+$("hide").onchange=e=>$("list").classList.toggle("hiding",e.target.checked);
+$("list").addEventListener("change",e=>{
+  const k=e.target.dataset.k,v=e.target.checked;done[k]=v;draw();
+  try{localStorage.setItem(KEY,JSON.stringify(done));say("Saved in this browser")}catch{say("This browser is blocking saving. Ticks will be lost when you close the page.")}
+});
+try{Object.assign(done,JSON.parse(localStorage.getItem(KEY)))}catch{}
+enable();say("Ticks save in this browser only");draw();
+}
+</script></body></html>
